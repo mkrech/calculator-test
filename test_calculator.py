@@ -65,6 +65,19 @@ class TestCli(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "5\n")
 
+    def test_aliases(self):
+        cases = [
+            ("+", "2", "3", "5\n"),
+            ("-", "2", "3", "-1\n"),
+            ("*", "2", "3", "6\n"),
+            ("/", "1", "4", "0.25\n"),
+        ]
+        for operator, a, b, expected in cases:
+            with self.subTest(operator=operator):
+                result = self.run_cli(operator, a, b)
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, expected)
+
     def test_unknown_operator(self):
         result = self.run_cli("foo", "1", "2")
         self.assertEqual(result.returncode, 2)
