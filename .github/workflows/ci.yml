@@ -9,3 +9,4 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - run: test -f CHANGELOG.md || (echo "CHANGELOG.md missing" && exit 1)
