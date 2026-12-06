@@ -43,30 +43,12 @@ class TestCli(unittest.TestCase):
             check=False,
         )
 
-    def test_add(self):
-        result = self.run_cli("add", "2", "3")
-        self.assertEqual(result.returncode, 0)
-        self.assertEqual(result.stdout, "5\n")
-        self.assertEqual(result.stderr, "")
-
-    def test_divide_float_result(self):
-        result = self.run_cli("div", "1", "4")
-        self.assertEqual(result.returncode, 0)
-        self.assertEqual(result.stdout, "0.25\n")
-
-    def test_divide_by_zero(self):
-        result = self.run_cli("div", "1", "0")
-        self.assertEqual(result.returncode, 2)
-        self.assertIn("division by zero", result.stderr)
-        self.assertEqual(result.stdout, "")
-
-    def test_multiply_integer_formatting(self):
-        result = self.run_cli("mul", "2", "2.5")
-        self.assertEqual(result.returncode, 0)
-        self.assertEqual(result.stdout, "5\n")
-
-    def test_aliases(self):
+    def test_operations(self):
         cases = [
+            ("add", "2", "3", "5\n"),
+            ("sub", "5", "3", "2\n"),
+            ("mul", "2", "2.5", "5\n"),
+            ("div", "1", "4", "0.25\n"),
             ("+", "2", "3", "5\n"),
             ("-", "2", "3", "-1\n"),
             ("*", "2", "3", "6\n"),
@@ -77,6 +59,13 @@ class TestCli(unittest.TestCase):
                 result = self.run_cli(operator, a, b)
                 self.assertEqual(result.returncode, 0)
                 self.assertEqual(result.stdout, expected)
+                self.assertEqual(result.stderr, "")
+
+    def test_divide_by_zero(self):
+        result = self.run_cli("div", "1", "0")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("division by zero", result.stderr)
+        self.assertEqual(result.stdout, "")
 
     def test_unknown_operator(self):
         result = self.run_cli("foo", "1", "2")
