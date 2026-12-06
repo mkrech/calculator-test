@@ -12,4 +12,14 @@ if printf '%s\n' "$out" | grep -Eq '^(# tests 0|ℹ tests 0)$'; then
   echo "FAIL: no tests found"
   exit 1
 fi
-exit $rc
+if [ "$rc" -ne 0 ]; then exit $rc; fi
+
+# Python tests (test_*.py); like npm test above: red without tests unless PI_BOARD_ALLOW_NO_TESTS=1
+set +e; py=$(python3 -m unittest discover -p 'test_*.py' -v 2>&1); prc=$?; set -e
+printf '%s\n' "$py"
+if printf '%s\n' "$py" | grep -q '^Ran 0 tests'; then
+  if [ "${PI_BOARD_ALLOW_NO_TESTS:-0}" = 1 ]; then exit 0; fi
+  echo "FAIL: no Python tests found"
+  exit 1
+fi
+exit $prc
