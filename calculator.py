@@ -17,6 +17,11 @@ def multiply(a: float, b: float) -> float:
     return a * b
 
 
+def square(a: float) -> float:
+    """Return a raised to the power of two."""
+    return a * a
+
+
 def divide(a: float, b: float) -> float:
     """Raise ValueError when b is zero."""
     if b == 0:
