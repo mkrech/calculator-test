@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from calculator import add, divide, multiply, subtract
+from calculator import add, divide, multiply, square, subtract
 
 ROOT = Path(__file__).resolve().parent
 
@@ -20,6 +20,11 @@ class TestOperations(unittest.TestCase):
     def test_multiply(self):
         self.assertEqual(multiply(3, 4), 12)
         self.assertEqual(multiply(-2, 2.5), -5.0)
+
+    def test_square(self):
+        self.assertEqual(square(4), 16)
+        self.assertEqual(square(-3), 9)
+        self.assertEqual(square(1.5), 2.25)
 
     def test_divide(self):
         self.assertEqual(divide(6, 3), 2)
